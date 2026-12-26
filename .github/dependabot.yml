@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Dependabot version updates. Security updates are separate (repo setting) and are not
-# delayed by the cooldown below.
+# delayed by the cooldown below; each ecosystem's arrive together in one PR (its
+# `*-security` group), not one PR per package.
 #
 # - Weekly on Monday; minor + patch grouped into one PR per ecosystem, majors separate.
 # - 7-day cooldown: don't adopt a release until it has been public for a week, so
@@ -30,6 +31,9 @@ updates:
       npm-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -45,3 +49,6 @@ updates:
       actions-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
